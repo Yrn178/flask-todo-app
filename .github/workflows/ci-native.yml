@@ -24,6 +24,7 @@ jobs:
           pip install "Werkzeug<1.0" "MarkupSafe==2.0.1" "itsdangerous<2.1"
           pip install -r requirements.txt
           pip install --force-reinstall "MarkupSafe==2.0.1" "Jinja2==3.0.3"
+          pip install --upgrade "Babel>=2.13.0"
 
       - name: Prepare legacy code for Python 3
         run: |
