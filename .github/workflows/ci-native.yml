@@ -26,11 +26,12 @@ jobs:
 
       - name: Initialize SQLite database
         run: |
-          python manage.py db upgrade || true
+          PYTHONPATH=application python manage.py db upgrade || true
+          ls -la todo.sqlite
 
       - name: Smoke test Flask server
         run: |
-          python manage.py runserver &
+          PYTHONPATH=application python manage.py runserver &
           SERVER_PID=$!
           sleep 3
           curl -fsS http://127.0.0.1:7345/ > /dev/null
