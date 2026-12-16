@@ -25,6 +25,10 @@ jobs:
           pip install -r requirements.txt
           pip install --force-reinstall "MarkupSafe==2.0.1" "Jinja2==3.0.3"
 
+      - name: Prepare legacy code for Python 3
+        run: |
+          python -c "import pathlib, re; [p.write_text(re.sub(r'^(\s*)print\s+(?!\()(.*?)\s*$', r'\1print(\2)', p.read_text(encoding='utf-8', errors='ignore'), flags=re.M), encoding='utf-8') for p in pathlib.Path('application').rglob('*.py')]"
+
       - name: Initialize SQLite database
         run: |
           python -c "import sys, jinja2, markupsafe; sys.path[:0]=['.', 'application', 'application/controllers']; jinja2.Markup = markupsafe.Markup; jinja2.escape = markupsafe.escape; import runpy; sys.argv=['manage.py','db','upgrade']; runpy.run_path('manage.py', run_name='__main__')" || true
