@@ -24,16 +24,15 @@ jobs:
           pip install "Werkzeug<1.0" "MarkupSafe==2.0.1" "itsdangerous<2.1"
           pip install -r requirements.txt
           pip install --force-reinstall "MarkupSafe==2.0.1" "Jinja2==3.0.3"
-          python -c "import jinja2, markupsafe; jinja2.Markup = markupsafe.Markup; jinja2.escape = markupsafe.escape"
 
       - name: Initialize SQLite database
         run: |
-          PYTHONPATH=application python -c "import jinja2, markupsafe; jinja2.Markup = markupsafe.Markup; jinja2.escape = markupsafe.escape; import runpy, sys; sys.argv=['manage.py','db','upgrade']; runpy.run_path('manage.py', run_name='__main__')" || true
+          python -c "import sys, jinja2, markupsafe; sys.path[:0]=['.', 'application', 'application/controllers']; jinja2.Markup = markupsafe.Markup; jinja2.escape = markupsafe.escape; import runpy; sys.argv=['manage.py','db','upgrade']; runpy.run_path('manage.py', run_name='__main__')" || true
           ls -la todo.sqlite
 
       - name: Smoke test Flask server
         run: |
-          PYTHONPATH=application python -c "import jinja2, markupsafe; jinja2.Markup = markupsafe.Markup; jinja2.escape = markupsafe.escape; import runpy, sys; sys.argv=['manage.py','runserver']; runpy.run_path('manage.py', run_name='__main__')" &
+          python -c "import sys, jinja2, markupsafe; sys.path[:0]=['.', 'application', 'application/controllers']; jinja2.Markup = markupsafe.Markup; jinja2.escape = markupsafe.escape; import runpy; sys.argv=['manage.py','runserver']; runpy.run_path('manage.py', run_name='__main__')" &
           SERVER_PID=$!
           sleep 3
           curl -fsS http://127.0.0.1:7345/ > /dev/null
