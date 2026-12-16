@@ -23,6 +23,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install "Werkzeug<1.0" "MarkupSafe==2.0.1" "itsdangerous<2.1"
           pip install -r requirements.txt
+          pip install --upgrade "Jinja2>=2.11,<3.2"
 
       - name: Initialize SQLite database
         run: |
